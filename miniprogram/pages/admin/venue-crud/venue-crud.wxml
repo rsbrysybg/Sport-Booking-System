@@ -1,0 +1,90 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight:600;">场地CRUD</text>
+      <button size="mini" class="btn-primary" bindtap="onAdd">新增</button>
+    </view>
+    <view class="text-muted" style="font-size:24rpx; margin-top: 8rpx;">仅管理员可用</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{venues}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;">
+        <view style="display:flex; justify-content:space-between;">
+          <text style="font-weight:600;">{{item.name}}</text>
+          <text style="color:#0ea5e9;">¥{{item.pricePerHour}}/h</text>
+        </view>
+        <view class="text-muted" style="font-size:24rpx; margin-top: 8rpx;">{{item.type}} · {{item.location && item.location.address ? item.location.address : ''}}</view>
+        <view style="margin-top: 12rpx; display:flex; justify-content:flex-end; gap: 12rpx;">
+          <button size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+          <button size="mini" bindtap="onRemove" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{venues.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无场地</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card" wx:if="{{editing}}">
+    <view style="font-weight:600;">{{form._id ? '编辑场地' : '新增场地'}}</view>
+
+    <view style="height: 12rpx;"></view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">名称</text>
+      <input value="{{form.name}}" placeholder="输入场地名称" bindinput="onInput" data-key="name" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">类型</text>
+      <input value="{{form.type}}" placeholder="如：篮球/羽毛球/网球" bindinput="onInput" data-key="type" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">单价(每小时)</text>
+      <input type="number" value="{{form.pricePerHour}}" placeholder="如：80" bindinput="onInput" data-key="pricePerHour" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">场地图片</text>
+      <view style="margin-top: 8rpx; display:flex; gap: 12rpx; align-items:center;">
+        <image wx:if="{{imagePreview}}" src="{{imagePreview}}" mode="aspectFill" style="width: 220rpx; height: 140rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+        <button size="mini" class="btn-primary" bindtap="onChooseImage">选择并上传</button>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">已保存：{{form.image ? '是' : '否'}}</view>
+    </view>
+
+    <view style="margin-top: 10rpx; display:flex; justify-content:space-between; align-items:center;">
+      <view>
+        <text class="text-muted" style="font-size: 24rpx;">首页轮播</text>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 6rpx;">勾选后会在首页轮播展示</view>
+      </view>
+      <switch checked="{{form.isBanner}}" bindchange="onBannerChange" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">地址</text>
+      <input value="{{form.location.address}}" placeholder="如：XX路XX号" bindinput="onInputLocation" data-key="address" />
+    </view>
+
+    <view style="margin-top: 10rpx; display:flex; gap: 12rpx;">
+      <view style="flex:1;">
+        <text class="text-muted" style="font-size: 24rpx;">纬度</text>
+        <input type="number" value="{{form.location.latitude}}" placeholder="39.90" bindinput="onInputLocation" data-key="latitude" />
+      </view>
+      <view style="flex:1;">
+        <text class="text-muted" style="font-size: 24rpx;">经度</text>
+        <input type="number" value="{{form.location.longitude}}" placeholder="116.40" bindinput="onInputLocation" data-key="longitude" />
+      </view>
+    </view>
+
+    <view style="margin-top: 16rpx; display:flex; gap: 12rpx;">
+      <button style="flex:1;" bindtap="onCancelEdit">取消</button>
+      <button style="flex:1;" class="btn-primary" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

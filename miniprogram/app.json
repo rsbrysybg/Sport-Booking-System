@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/venue/venue",
+    "pages/booking/booking",
+    "pages/map/map",
+    "pages/coach/coach",
+    "pages/news/news",
+    "pages/news-detail/news-detail",
+    "pages/admin/venue-crud/venue-crud",
+    "pages/admin/booking-check/booking-check",
+    "pages/admin/coach-crud/coach-crud",
+    "pages/admin/news-crud/news-crud",
+    "pages/my/my"
+  ],
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#0ea5e9",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/venue/venue",
+        "text": "场地"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于在地图中展示附近场馆位置"
+    }
+  },
+  "window": {
+    "navigationBarTitleText": "Sport Booking",
+    "navigationBarBackgroundColor": "#0ea5e9",
+    "navigationBarTextStyle": "white",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view>
+        <text style="font-weight:600;">核销预订</text>
+        <view class="text-muted" style="font-size:24rpx; margin-top: 6rpx;">仅管理员可用</view>
+      </view>
+      <button size="mini" class="btn-primary" bindtap="onRefresh">刷新</button>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;">
+        <view style="display:flex; justify-content:space-between;">
+          <text style="font-weight:600;">{{item.venueName || '场地'}}</text>
+          <text style="color:#0ea5e9;">{{item.statusText}}</text>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">
+          <text>{{item.date}} {{item.timeSlot}}</text>
+          <text wx:if="{{item.userName}}"> · {{item.userName}}</text>
+        </view>
+        <view style="margin-top: 12rpx; display:flex; justify-content:flex-end;">
+          <button size="mini" class="btn-primary" bindtap="onVerify" data-id="{{item._id}}" disabled="{{item.status!=='pending'}}">核销</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{list.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无待核销订单</view>
+  </view>
+</view>

@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight:600;">教练CRUD</text>
+      <button size="mini" class="btn-primary" bindtap="onAdd">新增</button>
+    </view>
+    <view class="text-muted" style="font-size:24rpx; margin-top: 8rpx;">仅管理员可用</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;">
+        <view style="display:flex; justify-content:space-between;">
+          <text style="font-weight:600;">{{item.name}}</text>
+          <text class="text-muted">{{item.phone}}</text>
+        </view>
+        <view class="text-muted" style="font-size:24rpx; margin-top: 8rpx;">{{item.specialty}}</view>
+        <view style="margin-top: 12rpx; display:flex; justify-content:flex-end; gap: 12rpx;">
+          <button size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+          <button size="mini" bindtap="onRemove" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{list.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无教练</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card" wx:if="{{editing}}">
+    <view style="font-weight:600;">{{form._id ? '编辑教练' : '新增教练'}}</view>
+
+    <view style="height: 12rpx;"></view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">姓名</text>
+      <input value="{{form.name}}" placeholder="输入教练姓名" bindinput="onInput" data-key="name" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">擅长</text>
+      <input value="{{form.specialty}}" placeholder="如：篮球基础/投篮" bindinput="onInput" data-key="specialty" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">电话</text>
+      <input value="{{form.phone}}" placeholder="输入手机号" bindinput="onInput" data-key="phone" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">照片</text>
+      <view style="margin-top: 8rpx; display:flex; gap: 12rpx; align-items:center;">
+        <image wx:if="{{photoPreview}}" src="{{photoPreview}}" mode="aspectFill" style="width: 140rpx; height: 140rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+        <button size="mini" class="btn-primary" bindtap="onChoosePhoto">选择并上传</button>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">已保存：{{form.photo ? '是' : '否'}}</view>
+    </view>
+
+    <view style="margin-top: 16rpx; display:flex; gap: 12rpx;">
+      <button style="flex:1;" bindtap="onCancelEdit">取消</button>
+      <button style="flex:1;" class="btn-primary" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

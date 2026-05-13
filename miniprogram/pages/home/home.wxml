@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="card" style="padding: 0; overflow: hidden;">
+    <swiper indicator-dots autoplay interval="3500" circular style="height: 320rpx;">
+      <block wx:for="{{banners}}" wx:key="_id">
+        <swiper-item>
+          <image mode="aspectFill" src="{{item.imageUrl || item.image}}" style="width: 100%; height: 320rpx;"></image>
+        </swiper-item>
+      </block>
+      <swiper-item wx:if="{{banners.length===0}}">
+        <view style="height: 320rpx; display:flex; align-items:center; justify-content:center; background:#e5e7eb;">
+          <text class="text-muted">暂无场地图片</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight: 600;">快捷入口</text>
+    </view>
+    <view style="height: 12rpx;"></view>
+    <view style="display:flex; gap: 12rpx;">
+      <navigator url="/pages/coach/coach" style="flex:1;" hover-class="none">
+        <view class="card" style="padding: 18rpx; background: rgba(14,165,233,0.08);">
+          <text style="font-weight:600; color:#0ea5e9;">教练</text>
+          <view class="text-muted" style="font-size:24rpx; margin-top: 6rpx;">一键联系</view>
+        </view>
+      </navigator>
+      <navigator url="/pages/news/news" style="flex:1;" hover-class="none">
+        <view class="card" style="padding: 18rpx; background: rgba(34,197,94,0.08);">
+          <text style="font-weight:600; color:#16a34a;">资讯</text>
+          <view class="text-muted" style="font-size:24rpx; margin-top: 6rpx;">视频加分</view>
+        </view>
+      </navigator>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight: 600;">热门运动类型</text>
+      <text class="text-muted" style="font-size:24rpx;">按场地数量统计</text>
+    </view>
+    <canvas type="2d" id="typeChart" style="width: 100%; height: 280rpx;"></canvas>
+    <view style="margin-top: 12rpx;">
+      <block wx:for="{{typeStats}}" wx:key="type">
+        <view style="display:flex; justify-content:space-between; padding: 6rpx 0;">
+          <text>{{item.type}}</text>
+          <text class="text-muted">{{item.count}}</text>
+        </view>
+      </block>
+      <view wx:if="{{typeStats.length===0}}" class="text-muted" style="padding-top: 12rpx;">暂无数据</view>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight: 600;">热门场地</text>
+      <navigator url="/pages/venue/venue" open-type="switchTab" style="color:#0ea5e9; font-size: 24rpx;">更多</navigator>
+    </view>
+
+    <view style="height: 12rpx;"></view>
+
+    <block wx:for="{{venues}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;" bindtap="onTapVenue" data-id="{{item._id}}">
+        <view style="display:flex;">
+          <image src="{{item.imageUrl || item.image}}" mode="aspectFill" style="width: 160rpx; height: 120rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+          <view style="flex:1; margin-left: 16rpx;">
+            <view style="display:flex; justify-content:space-between;">
+              <text style="font-weight:600;">{{item.name}}</text>
+              <text style="color:#0ea5e9;">¥{{item.pricePerHour}}/h</text>
+            </view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">
+              <text>{{item.type}}</text>
+              <text wx:if="{{item.location && item.location.address}}"> · {{item.location.address}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{venues.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无场地</view>
+  </view>
+</view>

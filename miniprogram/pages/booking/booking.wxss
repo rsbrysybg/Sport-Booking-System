@@ -1,0 +1,10 @@
+.slot-selected{
+  border-color:#0ea5e9;
+  color:#0ea5e9;
+  background: rgba(14,165,233,0.08);
+}
+.slot-disabled{
+  border-color:#e5e7eb;
+  color:#9ca3af;
+  background:#f3f4f6;
+}

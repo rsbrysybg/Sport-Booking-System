@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight:600;">资讯CRUD</text>
+      <button size="mini" class="btn-primary" bindtap="onAdd">新增</button>
+    </view>
+    <view class="text-muted" style="font-size:24rpx; margin-top: 8rpx;">仅管理员可用</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;">
+        <view style="display:flex; justify-content:space-between;">
+          <text style="font-weight:600;">{{item.title}}</text>
+          <text class="text-muted">{{item.videoUrl ? '有视频' : '无视频'}}</text>
+        </view>
+        <view style="margin-top: 12rpx; display:flex; justify-content:flex-end; gap: 12rpx;">
+          <button size="mini" bindtap="onEdit" data-item="{{item}}">编辑</button>
+          <button size="mini" bindtap="onRemove" data-id="{{item._id}}">删除</button>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{list.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无资讯</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card" wx:if="{{editing}}">
+    <view style="font-weight:600;">{{form._id ? '编辑资讯' : '新增资讯'}}</view>
+
+    <view style="height: 12rpx;"></view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">标题</text>
+      <input value="{{form.title}}" placeholder="输入标题" bindinput="onInput" data-key="title" />
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">视频</text>
+      <view style="margin-top: 8rpx; display:flex; gap: 12rpx; align-items:center;">
+        <button size="mini" class="btn-primary" bindtap="onChooseVideo">选择并上传</button>
+        <text class="text-muted" style="font-size:24rpx;">{{form.videoUrl ? '已上传' : '未上传'}}</text>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">提示：视频会上传到云存储并保存 fileID</view>
+    </view>
+
+    <view style="margin-top: 10rpx;">
+      <text class="text-muted" style="font-size: 24rpx;">封面</text>
+      <view style="margin-top: 8rpx; display:flex; gap: 12rpx; align-items:center;">
+        <image wx:if="{{coverPreview}}" src="{{coverPreview}}" mode="aspectFill" style="width: 220rpx; height: 140rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+        <button size="mini" class="btn-primary" bindtap="onChooseCover">选择并上传</button>
+      </view>
+      <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">已保存：{{form.cover ? '是' : '否'}}</view>
+    </view>
+
+    <view style="margin-top: 16rpx; display:flex; gap: 12rpx;">
+      <button style="flex:1;" bindtap="onCancelEdit">取消</button>
+      <button style="flex:1;" class="btn-primary" bindtap="onSave">保存</button>
+    </view>
+  </view>
+</view>

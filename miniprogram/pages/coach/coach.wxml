@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view>
+        <text style="font-weight:600;">教练列表</text>
+        <view class="text-muted" style="font-size:24rpx; margin-top: 6rpx;">可直接联系教练</view>
+      </view>
+      <button size="mini" class="btn-primary" bindtap="onRefresh">刷新</button>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;">
+        <view style="display:flex;">
+          <image src="{{item.photoUrl || item.photo}}" mode="aspectFill" style="width: 140rpx; height: 140rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+          <view style="flex:1; margin-left: 16rpx;">
+            <view style="display:flex; justify-content:space-between; align-items:center;">
+              <text style="font-weight:600;">{{item.name}}</text>
+              <button size="mini" class="btn-primary" bindtap="onCall" data-phone="{{item.phone}}">联系</button>
+            </view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">
+              <text>{{item.specialty}}</text>
+            </view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">
+              <text>{{item.phone}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{list.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无教练</view>
+  </view>
+</view>

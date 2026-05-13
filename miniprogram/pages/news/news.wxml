@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <view>
+        <text style="font-weight:600;">体育资讯</text>
+        <view class="text-muted" style="font-size:24rpx; margin-top: 6rpx;">支持视频播放加分项</view>
+      </view>
+      <button size="mini" class="btn-primary" bindtap="onRefresh">刷新</button>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <block wx:for="{{list}}" wx:key="_id">
+      <view style="padding: 16rpx 0; border-top: 1rpx solid #f3f4f6;" bindtap="onTap" data-id="{{item._id}}">
+        <view style="display:flex;">
+          <image src="{{item.coverUrl || item.cover}}" mode="aspectFill" style="width: 180rpx; height: 120rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+          <view style="flex:1; margin-left: 16rpx;">
+            <view style="font-weight:600;">{{item.title}}</view>
+            <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">点击查看详情与视频</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{list.length===0}}" class="text-muted" style="padding: 18rpx 0;">暂无资讯</view>
+  </view>
+</view>

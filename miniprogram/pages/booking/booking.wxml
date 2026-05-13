@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="card">
+    <view style="display:flex;">
+      <image src="{{venue.imageUrl || venue.image}}" mode="aspectFill" style="width: 180rpx; height: 140rpx; border-radius: 12rpx; background:#e5e7eb;"></image>
+      <view style="flex:1; margin-left: 16rpx;">
+        <view style="display:flex; justify-content:space-between;">
+          <text style="font-weight:600;">{{venue.name || '场地'}}</text>
+          <text style="color:#0ea5e9;">¥{{venue.pricePerHour || 0}}/h</text>
+        </view>
+        <view class="text-muted" style="font-size: 24rpx; margin-top: 8rpx;">
+          <text>{{venue.type}}</text>
+          <text wx:if="{{venue.location && venue.location.address}}"> · {{venue.location.address}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <view style="display:flex; justify-content:space-between; align-items:center;">
+      <text style="font-weight:600;">选择日期</text>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view style="color:#0ea5e9;">{{date}} ▾</view>
+      </picker>
+    </view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <view style="font-weight:600;">选择时间段</view>
+    <view style="height: 12rpx;"></view>
+
+    <view style="display:flex; flex-wrap:wrap;">
+      <block wx:for="{{slots}}" wx:key="slot">
+        <view
+          style="margin: 8rpx 8rpx 0 0; padding: 12rpx 18rpx; border-radius: 12rpx; border: 1rpx solid #e5e7eb;"
+          bindtap="onTapSlot"
+          data-slot="{{item}}"
+          data-disabled="{{bookedSlotsMap[item]}}"
+          class="{{bookedSlotsMap[item] ? 'slot-disabled' : (selectedSlot===item ? 'slot-selected' : '')}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{slots.length===0}}" class="text-muted" style="padding-top: 12rpx;">暂无可选时间段</view>
+  </view>
+
+  <view style="height: 18rpx;"></view>
+
+  <view class="card">
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{!selectedSlot}}">确认预订</button>
+    <view class="text-muted" style="font-size: 24rpx; margin-top: 12rpx;">提示：已被预订的时间段将置灰</view>
+  </view>
+</view>
